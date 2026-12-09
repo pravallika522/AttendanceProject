@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Attendance",
+    "slug": "attendance",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Take your photo when you clock in or out.", "recordAudioAndroid": false }],
+      ["expo-location", { "locationWhenInUsePermission": "Confirm you are at an approved site when you clock in or out." }]
+    ]
+  }
+}

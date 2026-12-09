@@ -1,0 +1,6 @@
+# Local development only. Never run production with this profile.
+app:
+  jwt-secret: dev-only-jwt-secret-change-me-0123456789
+  encryption-key: dev-only-encryption-key
+  admin-email: admin@example.com
+  admin-password: ChangeMe!12345
