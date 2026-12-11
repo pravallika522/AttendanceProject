@@ -9,7 +9,8 @@ export async function api(path, { method = 'GET', json, form, blob } = {}) {
   const token = session.get()?.token;
   if (token && !path.startsWith('/auth/')) headers.Authorization = `Bearer ${token}`;
   if (json !== undefined) headers['Content-Type'] = 'application/json';
-  const res = await fetch(https://attendanceproject-c6mf.onrender.com/api${path}, {
+  const res = await fetch(https:
+    \\attendanceproject-c6mf.onrender.com/api${path},{
     method,
     headers,
     body: form ?? (json !== undefined ? JSON.stringify(json) : undefined),
