@@ -4,6 +4,9 @@ import com.company.attendance.AppProperties;
 import com.company.attendance.core.SecretCipher;
 import com.company.attendance.model.EmployeeRepository;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
@@ -30,7 +33,8 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain chain(HttpSecurity http, EmployeeRepository employees) throws Exception {
         // Tokens travel in the Authorization header, not cookies, so CSRF protection is not needed.
-        return http.csrf(c -> c.disable())
+        return http.cors(c -> c.configurationSource(corsConfigurationSource()))
+        .csrf(c -> c.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/api/auth/**", "/error").permitAll()
@@ -71,4 +75,28 @@ public class SecurityConfig {
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(12); }
 
     @Bean SecretCipher secretCipher(AppProperties p) { return new SecretCipher(p.encryptionKey()); }
+
+    @Bean
+CorsConfigurationSource corsConfigurationSource() {
+    CorsConfiguration config = new CorsConfiguration();
+
+    config.setAllowedOrigins(List.of(
+            "https://attendance-frontend-jul5.onrender.com"
+    ));
+
+    config.setAllowedMethods(List.of(
+            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+    ));
+
+    config.setAllowedHeaders(List.of(
+            "Authorization", "Content-Type"
+    ));
+
+    UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+    source.registerCorsConfiguration("/**", config);
+
+    return source;
+}
 }
